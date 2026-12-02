@@ -274,20 +274,28 @@
 
     /* ── Download Buttons ── */
     .download-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
       justify-content: center;
-      gap: 0.75rem;
+      gap: 0.625rem;
+      width: 100%;
+      max-width: 32rem;
       margin-top: 1.5rem;
       animation: fadeInUp 0.8s ease 0.7s both;
+    }
+
+    .btn-download.primary,
+    .btn-download.obtainium {
+      grid-column: 1 / -1;
     }
 
     .btn-download {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
-      padding: 0.625rem 1.25rem;
+      padding: 0.7rem 1rem;
       border-radius: 999px;
       background: rgba(255,255,255,0.1);
       border: 1px solid rgba(255,255,255,0.15);
@@ -296,6 +304,7 @@
       text-decoration: none;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       cursor: pointer;
+      min-width: 0;
     }
 
     .btn-download:hover {
@@ -355,7 +364,21 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.5rem;
-      margin-top: 0.875rem;
+      width: 100%;
+      max-width: 32rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .store-label {
+      width: 100%;
+      margin-bottom: 0.1rem;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
     }
 
     .store-badge {
@@ -375,6 +398,12 @@
       color: #fff;
       background: rgba(139,92,246,0.25);
       border-color: rgba(139,92,246,0.5);
+    }
+
+    .store-badge svg {
+      width: 0.85rem;
+      height: 0.85rem;
+      flex: 0 0 auto;
     }
 
     .store-badge small {
@@ -445,8 +474,31 @@
       width: 1.5rem;
       height: 1.5rem;
       margin: 0 auto 0.5rem;
-      opacity: 0.6;
+      opacity: 1;
+      color: #A78BFA;
+      filter: drop-shadow(0 0 6px currentColor);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.35s;
     }
+
+    .stat-card:nth-child(2) .stat-icon { color: #FBBF24; }
+    .stat-card:nth-child(3) .stat-icon { color: #38BDF8; }
+
+    .stat-card:hover .stat-icon {
+      transform: translateY(-2px) scale(1.08);
+      filter: drop-shadow(0 0 13px currentColor);
+    }
+
+    @keyframes statIconIn {
+      from { opacity: 0; transform: scale(0.65) rotate(-8deg); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .stats-section.visible .stat-icon {
+      animation: statIconIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    .stats-section.visible .stat-card:nth-child(2) .stat-icon { animation-delay: 0.08s; }
+    .stats-section.visible .stat-card:nth-child(3) .stat-icon { animation-delay: 0.16s; }
 
     /* ── Telegram & Obtainium Compact Grid ── */
     .actions-section {
@@ -757,6 +809,10 @@
       }
       .telegram-card, .obtainium-card { padding: 1.125rem 1rem; }
     }
+
+    @media (max-width: 380px) {
+      .download-buttons { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -820,28 +876,54 @@
             Obtainium <span class="sub-text">(auto-update)</span>
           </a>
         </div>
-        <div class="store-badges">
-          <a href="https://zapstore.dev/apps/com.kuromusic" target="_blank" rel="noopener" class="store-badge">Zapstore</a>
-          <span class="store-badge soon">IzzyOnDroid <small>pronto</small></span>
-          <span class="store-badge soon">F-Droid <small>pronto</small></span>
+        <div class="store-badges" aria-label="Otras tiendas de aplicaciones">
+          <div class="store-label">También en</div>
+          <a href="https://zapstore.dev/apps/com.kuromusic" target="_blank" rel="noopener noreferrer" class="store-badge">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+            Zapstore
+          </a>
+          <span class="store-badge soon">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            IzzyOnDroid <small>pronto</small>
+          </span>
+          <span class="store-badge soon">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M6 9h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Zm1.2-4.6 1.1 1.9h7.4l1.1-1.9.9.5-1.1 1.9A4.5 4.5 0 0 1 20 11H4a4.5 4.5 0 0 1 3.4-4.2L6.3 4.9l.9-.5ZM8 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm8 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>
+            F-Droid <small>pronto</small>
+          </span>
         </div>
       </section>
 
       <!-- Stats -->
       <section class="stats-section fade-in">
+        <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+          <defs>
+            <linearGradient id="statGradPurple" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#E9D5FF"/>
+              <stop offset="1" stop-color="#7C3AED"/>
+            </linearGradient>
+            <linearGradient id="statGradAmber" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FEF3C7"/>
+              <stop offset="1" stop-color="#F59E0B"/>
+            </linearGradient>
+            <linearGradient id="statGradCyan" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#CFFAFE"/>
+              <stop offset="1" stop-color="#0EA5E9"/>
+            </linearGradient>
+          </defs>
+        </svg>
         <div class="stats-grid">
           <div class="stat-card">
-            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <svg aria-hidden="true" focusable="false" class="stat-icon" viewBox="0 0 24 24"><path fill="url(#statGradPurple)" d="M12 2.5c.69 0 1.25.56 1.25 1.25v8.02l2.02-2.02a1.25 1.25 0 0 1 1.77 1.77l-4.15 4.15a1.25 1.25 0 0 1-1.77 0L6.96 11.5a1.25 1.25 0 0 1 1.77-1.77l2.02 2.02V3.75c0-.69.56-1.25 1.25-1.25Z"/><path fill="url(#statGradPurple)" d="M4.25 15.5c.69 0 1.25.56 1.25 1.25v2.5h13v-2.5a1.25 1.25 0 1 1 2.5 0v3.25A2.5 2.5 0 0 1 18.5 22h-13A2.5 2.5 0 0 1 3 19.5v-3.25c0-.69.56-1.25 1.25-1.25Z"/></svg>
             <div class="stat-number" id="totalDownloads">—</div>
             <div class="stat-label">Descargas</div>
           </div>
           <div class="stat-card">
-            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg aria-hidden="true" focusable="false" class="stat-icon" viewBox="0 0 24 24"><path fill="url(#statGradAmber)" d="M11.05 2.93c.3-.92 1.6-.92 1.9 0l1.56 4.8 5.05.04c.97.01 1.37 1.24.59 1.81l-4.06 2.99 1.52 4.82c.29.93-.76 1.7-1.55 1.13L12 15.6l-4.06 2.92c-.79.57-1.84-.2-1.55-1.13l1.52-4.82-4.06-2.99c-.78-.57-.38-1.8.59-1.81l5.05-.04 1.56-4.8Z"/><path fill="#FEF3C7" d="M18.5 3.5a.5.5 0 0 1 .5.5v1h1a.5.5 0 1 1 0 1h-1v1a.5.5 0 1 1-1 0V6h-1a.5.5 0 1 1 0-1h1V4a.5.5 0 0 1 .5-.5Z"/></svg>
             <div class="stat-number" id="totalStars">—</div>
             <div class="stat-label">Stars</div>
           </div>
           <div class="stat-card">
-            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            <svg aria-hidden="true" focusable="false" class="stat-icon" viewBox="0 0 24 24"><path fill="url(#statGradCyan)" d="M2.6 3.6A1.6 1.6 0 0 1 4.2 2h6.3c.42 0 .83.17 1.13.47l9.1 9.1a1.6 1.6 0 0 1 0 2.26l-7.16 7.16a1.6 1.6 0 0 1-2.26 0l-9.1-9.1A1.6 1.6 0 0 1 2 10.5V4.2c0-.22.04-.43.12-.63l.48.03Z"/><circle cx="7.2" cy="7.2" r="1.5" fill="#0B1220" opacity=".55"/></svg>
             <div class="stat-number" id="latestVersion">—</div>
             <div class="stat-label">Versión</div>
           </div>
@@ -938,33 +1020,56 @@
       requestAnimationFrame(step);
     }
 
-    // Fetch GitHub user (followers)
-    fetch('https://api.github.com/users/KiritoAPT2')
-      .then(r => r.json())
+    // Fetch GitHub user (followers), with fallback when GitHub API is rate-limited
+    fetchWithFallback([
+      'https://api.github.com/users/KiritoAPT2',
+      'https://img.shields.io/github/followers/KiritoAPT2.json'
+    ])
       .then(d => {
-        document.getElementById('followers').textContent = d.followers || '—';
+        const followers = Number(d.followers ?? d.value);
+        const el = document.getElementById('followers');
+        if (el) el.textContent = Number.isFinite(followers) ? followers.toLocaleString('es') : '—';
       })
       .catch(() => {
-        document.getElementById('followers').textContent = '—';
+        const el = document.getElementById('followers');
+        if (el) el.textContent = '—';
       });
 
-    // Fetch repo info (stars)
-    fetch('https://api.github.com/repos/KiritoAPT2/KuroMusic')
-      .then(r => r.json())
+    async function fetchWithFallback(urls) {
+      for (const url of urls) {
+        try {
+          const response = await fetch(url);
+          if (response.ok) return response.json();
+        } catch {}
+      }
+      throw new Error('fetch failed');
+    }
+
+    // Fetch repo info (stars), with fallback when GitHub API is rate-limited
+    fetchWithFallback([
+      'https://api.github.com/repos/KiritoAPT2/KuroMusic',
+      'https://ungh.cc/repos/KiritoAPT2/KuroMusic'
+    ])
       .then(d => {
-        animateCount(document.getElementById('totalStars'), d.stargazers_count || 0);
+        const stars = d.stargazers_count ?? d.repo?.stars ?? 0;
+        animateCount(document.getElementById('totalStars'), stars);
       })
       .catch(() => {});
 
-    // Fetch total downloads from all releases
-    fetch('https://api.github.com/repos/KiritoAPT2/KuroMusic/releases')
-      .then(r => r.json())
-      .then(releases => {
+    // Fetch total downloads from all releases, with fallback
+    fetchWithFallback([
+      'https://api.github.com/repos/KiritoAPT2/KuroMusic/releases',
+      'https://ungh.cc/repos/KiritoAPT2/KuroMusic/releases'
+    ])
+      .then(data => {
+        const releases = Array.isArray(data) ? data : (data.releases || []);
         let total = 0;
         let latest = '';
         releases.forEach((rel, i) => {
-          if (i === 0) latest = rel.tag_name;
-          rel.assets.forEach(a => { total += a.download_count; });
+          if (i === 0) latest = rel.tag_name || rel.tag || '';
+          (rel.assets || []).forEach(a => {
+            total += a.download_count ?? a.downloadCount ?? 0;
+          });
         });
         animateCount(document.getElementById('totalDownloads'), total);
         animateCount(document.getElementById('floatingDownloads'), total);
